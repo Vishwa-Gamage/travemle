@@ -1,0 +1,316 @@
+TRAVEMLE — SMART TOUR PLANNER
+Dataset Summary Report
+======================================================================
+
+PROJECT:  Personalised Smart Tour Planner (TRAVEMLE)
+TASK:     Content-Based Recommendation + ML Rating Prediction
+MODELS:   KNN  |  Random Forest  |  SVM
+REAL DATA: Reviews.csv (TripAdvisor, Sri Lanka)
+          tripadvisor_hotel_reviews.csv
+
+======================================================================
+  DATASET: TripAdvisor Location Reviews (Sri Lanka)
+======================================================================
+  File:    Reviews.csv
+  Rows:    16,156
+  Columns: 14
+  Size:    8963.8 KB
+
+  COLUMNS & DATA TYPES:
+    Location_Name                       str           nulls=0
+    Located_City                        str           nulls=0
+    Location                            str           nulls=0
+    Location_Type                       str           nulls=0
+    User_ID                             str           nulls=0
+    User_Location                       str           nulls=0
+    User_Locale                         str           nulls=0
+    User_Contributions                  int64         nulls=0
+    Travel_Date                         str           nulls=0
+    Published_Date                      str           nulls=0
+    Rating                              int64         nulls=0
+    Helpful_Votes                       int64         nulls=0
+    Title                               str           nulls=0
+    Text                                str           nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  User_Contributions                     1.000 9010.000  191.625  500.100
+  Rating                                 1.000    5.000    4.167    1.007
+  Helpful_Votes                          0.000  233.000    0.709    3.673
+
+  SAMPLE ROWS (first 5):
+    Location_Name Located_City                      Location  ... Helpful_Votes                          Title                           Text
+  0    Arugam Bay   Arugam Bay  Arugam Bay, Eastern Province  ...             1  Best nail spa in Arugam ba...  I had a manicure here and ...
+  1    Arugam Bay   Arugam Bay  Arugam Bay, Eastern Province  ...             0               Best for surfing  Overall, it is a wonderful...
+  2    Arugam Bay   Arugam Bay  Arugam Bay, Eastern Province  ...             0             We Love Arugam Bay  Great place to chill, swim...
+  3    Arugam Bay   Arugam Bay  Arugam Bay, Eastern Province  ...             0                 Sun and waves.  Good place for surf and a ...
+  4    Arugam Bay   Arugam Bay  Arugam Bay, Eastern Province  ...             0  Great swimming, surfing, g...  This place is great for su...
+
+======================================================================
+  DATASET: TripAdvisor Hotel Reviews
+======================================================================
+  File:    tripadvisor_hotel_reviews.csv
+  Rows:    20,491
+  Columns: 2
+  Size:    14615.3 KB
+
+  COLUMNS & DATA TYPES:
+    Review                              str           nulls=0
+    Rating                              int64         nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  Rating                                 1.000    5.000    3.952    1.233
+
+  SAMPLE ROWS (first 5):
+                            Review  Rating
+  0  nice hotel expensive parki...       4
+  1  ok nothing special charge ...       2
+  2  nice rooms not 4* experien...       3
+  3  unique, great stay, wonder...       5
+  4  great stay great stay, wen...       5
+
+======================================================================
+  DATASET: TRAVEMLE Destinations Catalog
+======================================================================
+  File:    destinations.csv
+  Rows:    40
+  Columns: 24
+  Size:    9.8 KB
+
+  COLUMNS & DATA TYPES:
+    destination_id                      str           nulls=0
+    destination_name                    str           nulls=0
+    district                            str           nulls=0
+    province                            str           nulls=0
+    latitude                            float64       nulls=0
+    longitude                           float64       nulls=0
+    average_daily_cost                  int64         nulls=0
+    recommended_min_days                int64         nulls=0
+    recommended_max_days                int64         nulls=0
+    rating                              float64       nulls=0
+    popularity_score                    float64       nulls=0
+    nature_score                        float64       nulls=0
+    adventure_score                     float64       nulls=0
+    culture_score                       float64       nulls=0
+    beach_score                         float64       nulls=0
+    wildlife_score                      float64       nulls=0
+    wellness_score                      float64       nulls=0
+    nightlife_score                     float64       nulls=0
+    shopping_score                      float64       nulls=0
+    family_score                        float64       nulls=0
+    luxury_score                        float64       nulls=0
+    climate                             str           nulls=0
+    destination_type                    str           nulls=0
+    description                         str           nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  latitude                               5.948    9.662    7.105    0.799
+  longitude                             79.758   81.836   80.822    0.473
+  average_daily_cost                  12000.000 22000.000 17391.825 2512.345
+  recommended_min_days                   1.000    2.000    1.825    0.385
+  recommended_max_days                   2.000    4.000    3.775    0.480
+  rating                                 0.820    0.930    0.897    0.027
+  popularity_score                       0.700    0.900    0.832    0.060
+  nature_score                           0.300    0.990    0.725    0.238
+  adventure_score                        0.150    0.980    0.628    0.260
+  culture_score                          0.000    0.980    0.282    0.372
+
+  SAMPLE ROWS (first 5):
+    destination_id destination_name      district  ...   climate  destination_type                    description
+  0        DEST001             Ella       Badulla  ...      cool          mountain  Demo destination profile f...
+  1        DEST002            Kandy         Kandy  ...      cool          cultural  Demo destination profile f...
+  2        DEST003     Nuwara Eliya  Nuwara Eliya  ...      cool          mountain  Demo destination profile f...
+  3        DEST004          Mirissa        Matara  ...  tropical             beach  Demo destination profile f...
+  4        DEST005            Galle         Galle  ...  tropical          cultural  Demo destination profile f...
+
+======================================================================
+  DATASET: TRAVEMLE Accommodations Catalog
+======================================================================
+  File:    accommodations.csv
+  Rows:    108
+  Columns: 19
+  Size:    14.0 KB
+
+  COLUMNS & DATA TYPES:
+    accommodation_id                    str           nulls=0
+    name                                str           nulls=0
+    destination_id                      str           nulls=0
+    destination_name                    str           nulls=0
+    accommodation_type                  str           nulls=0
+    price_per_night                     int64         nulls=0
+    rating                              float64       nulls=0
+    review_count                        int64         nulls=0
+    wifi                                bool          nulls=0
+    pool                                bool          nulls=0
+    breakfast                           bool          nulls=0
+    parking                             bool          nulls=0
+    air_conditioning                    bool          nulls=0
+    family_friendly                     bool          nulls=0
+    accessible                          bool          nulls=0
+    luxury_score                        float64       nulls=0
+    budget_score                        float64       nulls=0
+    latitude                            float64       nulls=0
+    longitude                           float64       nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  price_per_night                     4000.000 85000.000 20074.074 15822.198
+  rating                                 4.000    4.900    4.368    0.279
+  review_count                          86.000  369.000  212.389   85.611
+  luxury_score                           0.200    1.000    0.644    0.258
+  budget_score                           0.100    0.980    0.583    0.265
+  latitude                               5.938    9.662    7.154    0.920
+  longitude                             79.758   81.841   80.675    0.521
+
+  SAMPLE ROWS (first 5):
+    accommodation_id                     name destination_id  ... budget_score latitude  longitude
+  0           HOT001          Kandy City Stay        DEST002  ...         0.90   7.2856    80.6337
+  1           HOT002        Olde Empire Hotel        DEST002  ...         0.95   7.2906    80.6387
+  2           HOT003       Hotel Suisse Kandy        DEST002  ...         0.60   7.2956    80.6287
+  3           HOT004           Thilanka Hotel        DEST002  ...         0.55   7.3006    80.6337
+  4           HOT005  The Grand Kandyan Hotel        DEST002  ...         0.30   7.2806    80.6387
+
+======================================================================
+  DATASET: TRAVEMLE Activities Catalog
+======================================================================
+  File:    activities.csv
+  Rows:    180
+  Columns: 23
+  Size:    42.0 KB
+
+  COLUMNS & DATA TYPES:
+    activity_id                         str           nulls=0
+    activity_name                       str           nulls=0
+    destination_id                      str           nulls=0
+    destination_name                    str           nulls=0
+    category                            str           nulls=0
+    cost                                int64         nulls=0
+    duration_hours                      float64       nulls=0
+    rating                              float64       nulls=0
+    nature_score                        float64       nulls=0
+    adventure_score                     float64       nulls=0
+    culture_score                       float64       nulls=0
+    beach_score                         float64       nulls=0
+    wildlife_score                      float64       nulls=0
+    wellness_score                      float64       nulls=0
+    shopping_score                      float64       nulls=0
+    family_score                        float64       nulls=0
+    indoor                              bool          nulls=0
+    outdoor                             bool          nulls=0
+    family_friendly                     bool          nulls=0
+    accessible                          bool          nulls=0
+    latitude                            float64       nulls=0
+    longitude                           float64       nulls=0
+    description                         str           nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  cost                                1500.000 9200.000 5350.000 2423.177
+  duration_hours                         1.500    5.200    3.367    1.282
+  rating                                 3.800    4.400    4.080    0.184
+  nature_score                           0.300    0.800    0.425    0.217
+  adventure_score                        0.250    0.850    0.400    0.261
+  culture_score                          0.200    0.850    0.363    0.282
+  beach_score                            0.150    0.900    0.275    0.280
+  wildlife_score                         0.200    0.900    0.258    0.194
+  wellness_score                         0.200    0.900    0.258    0.194
+  shopping_score                         0.150    0.900    0.212    0.208
+
+  SAMPLE ROWS (first 5):
+    activity_id            activity_name destination_id  ... latitude longitude                    description
+  0      ACT001      Hiking experience 1        DEST001  ...   6.8687   81.0486  Illustrative demo activity...
+  1      ACT002    Wildlife experience 2        DEST002  ...   7.2926   80.6357  Illustrative demo activity...
+  2      ACT003    Cultural experience 3        DEST003  ...   6.9517   80.7911  Illustrative demo activity...
+  3      ACT004  Historical experience 4        DEST004  ...   5.9503   80.4736  Illustrative demo activity...
+  4      ACT005       Beach experience 5        DEST005  ...   6.0349   80.2188  Illustrative demo activity...
+
+======================================================================
+  DATASET: Sample User Interactions
+======================================================================
+  File:    sample_user_interactions.csv
+  Rows:    30
+  Columns: 9
+  Size:    1.9 KB
+
+  COLUMNS & DATA TYPES:
+    interaction_id                      int64         nulls=0
+    user_id                             str           nulls=0
+    item_type                           str           nulls=0
+    item_id                             str           nulls=0
+    rating                              int64         nulls=0
+    clicked                             bool          nulls=0
+    saved                               bool          nulls=0
+    booked                              bool          nulls=0
+    timestamp                           str           nulls=0
+
+  NUMERIC COLUMN SUMMARY:
+  Column                                   Min      Max     Mean      Std
+  -----------------------------------------------------------------
+  interaction_id                         1.000   30.000   15.500    8.803
+  rating                                 3.000    5.000    4.000    0.830
+
+  SAMPLE ROWS (first 5):
+     interaction_id  user_id    item_type  ...  saved  booked   timestamp
+  0               1  USER002  destination  ...  False   False  2026-01-01
+  1               2  USER003  destination  ...   True   False  2026-01-01
+  2               3  USER004  destination  ...  False   False  2026-01-01
+  3               4  USER005  destination  ...   True    True  2026-01-01
+  4               5  USER006  destination  ...  False   False  2026-01-01
+
+======================================================================
+  RATING DISTRIBUTION — TripAdvisor Reviews.csv
+======================================================================
+    Rating      Count        %
+  ------------------------------
+         1★       487  (  3.0%)  █
+         2★       658  (  4.1%)  ██
+         3★     2,166  ( 13.4%)  ██████
+         4★     5,196  ( 32.2%)  ████████████████
+         5★     7,649  ( 47.3%)  ███████████████████████
+  ------------------------------
+     TOTAL    16,156  (100%)
+
+======================================================================
+  LOCATION TYPES — Reviews.csv
+======================================================================
+  Religious Sites                   3,017 reviews
+  Beaches                           2,110 reviews
+  Farms                             1,884 reviews
+  Nature & Wildlife Areas           1,557 reviews
+  Museums                           1,525 reviews
+  Historic Sites                    1,519 reviews
+  Gardens                           1,354 reviews
+  National Parks                    1,205 reviews
+  Waterfalls                          933 reviews
+  Bodies of Water                     839 reviews
+  Zoological Gardens                  213 reviews
+
+======================================================================
+  TOP 10 MOST REVIEWED LOCATIONS — Reviews.csv
+======================================================================
+  Pinnawala Elephant Orphanage      369 reviews  avg ★3.42
+  Royal Botanical Gardens           337 reviews  avg ★4.57
+  Polonnaruwa                       333 reviews  avg ★4.42
+  Wilpattu National Park            326 reviews  avg ★4.08
+  Dambulla Cave Temple              321 reviews  avg ★4.44
+  Bluefield Tea Gardens             314 reviews  avg ★4.22
+  Sigiriya Museum                   314 reviews  avg ★3.63
+  Ceylon Tea Museum                 305 reviews  avg ★4.08
+  Handunugoda Tea Estate            304 reviews  avg ★4.64
+  Glenloch Tea Factory              302 reviews  avg ★3.82
+
+NOTE: destinations.csv, accommodations.csv, and activities.csv
+      contain GENERATED DEMO DATA (not real market data).
+      Reviews.csv and tripadvisor_hotel_reviews.csv contain
+      REAL TripAdvisor reviews used for ML model training.
+
+======================================================================
+END OF REPORT
+======================================================================

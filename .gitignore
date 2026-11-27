@@ -3,3 +3,5 @@ __pycache__/
 .env
 *.pyc
 db.sqlite3
+Project/saved_models/classification_random_forest.pkl
+Project/saved_models/trained_random_forest.pkl
